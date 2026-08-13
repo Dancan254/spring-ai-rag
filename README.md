@@ -105,3 +105,8 @@ readable on its own, and the right abstraction isn't obvious until five of them 
 neither one imports Spring AI.
 
 **No tests.** This is a lab, not a product.
+
+## License
+
+[MIT](LICENSE). The Spring Security documents under `rag-corpus` are original text written for this
+lab, not copied from the Spring documentation, so they carry the same licence as the code.
