@@ -12,12 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Fires once property sources are loaded but before any bean is created — the point where a missing
- * endpoint would otherwise surface as "URISyntaxException: Illegal character in path at index 1".
- * Checks the resolved property, so it does not care whether the value came from the environment,
- * application.yml, or a command-line argument.
- */
+// Without this, a missing endpoint surfaces as an unreadable URISyntaxException during bean creation.
 public class RequiredEnvironment implements ApplicationListener<ApplicationEnvironmentPreparedEvent>, Ordered {
 
     private static final Logger log = LoggerFactory.getLogger(RequiredEnvironment.class);
@@ -29,7 +24,7 @@ public class RequiredEnvironment implements ApplicationListener<ApplicationEnvir
         REQUIRED.put("spring.ai.openai.base-url", "AZURE_OPENAI_ENDPOINT");
     }
 
-    /** After {@link LoggingApplicationListener}, otherwise logging is not configured yet. */
+    // After LoggingApplicationListener, otherwise logging is not configured and nothing prints.
     @Override
     public int getOrder() {
         return LoggingApplicationListener.DEFAULT_ORDER + 1;
@@ -68,7 +63,7 @@ public class RequiredEnvironment implements ApplicationListener<ApplicationEnvir
         System.exit(1);
     }
 
-    // An unresolvable ${...} placeholder throws rather than returning null, and counts as missing.
+    // An unresolvable ${...} placeholder throws rather than returning null.
     private static boolean isResolved(ConfigurableEnvironment environment, String property) {
         try {
             String value = environment.getProperty(property);

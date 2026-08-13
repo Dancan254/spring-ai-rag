@@ -84,6 +84,9 @@ curl -s localhost:8081/ask -H 'content-type: application/json' \
 
 Ports run 8081–8085 in module order, so you can have several up at once and compare.
 
+Secrets are read from the environment and nowhere else, so use whichever mechanism you prefer —
+`export`, a `.env` file, direnv, Vault. `.envrc.example` is included as one option, not a requirement.
+
 ## Roadmap
 
 Not built. Listed so the shape of the thing is clear, not scaffolded so the repo doesn't look

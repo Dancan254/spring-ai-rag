@@ -16,10 +16,7 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/**
- * Extends the framework handler so Spring MVC's own exceptions keep their correct status —
- * a catch-all on Exception alone turns unreadable JSON into a 500 and a missing path into a 500.
- */
+// Extends the framework handler, or a catch-all on Exception turns 400s and 404s into 500s.
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
@@ -51,8 +48,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem;
     }
 
-    // MaxUploadSizeExceededException is handled by ResponseEntityExceptionHandler already (413).
-    // Declaring it here too makes the mapping ambiguous and the context fails to start.
+    // MaxUploadSizeExceededException is inherited (413); redeclaring it fails context startup.
 
     @ExceptionHandler(RetrievalFailedException.class)
     ProblemDetail handleRetrievalFailure(RetrievalFailedException exception) {

@@ -2,9 +2,6 @@ package com.yourjavaguy.rag.eval;
 
 import java.util.List;
 
-/**
- * Prints a report to the console, so running an example gives you the number without opening a browser.
- */
 public final class ReportPrinter {
 
     private static final String RULE = "─".repeat(78);

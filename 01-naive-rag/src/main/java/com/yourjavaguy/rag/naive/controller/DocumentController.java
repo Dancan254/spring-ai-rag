@@ -28,7 +28,7 @@ public class DocumentController {
                 .body(documentUploadService.upload(file.getOriginalFilename(), readBytes(file)));
     }
 
-    // The service takes bytes rather than a MultipartFile so the HTTP type stops at this layer.
+    // Bytes rather than MultipartFile, so the HTTP type stops at this layer.
     private static byte[] readBytes(MultipartFile file) {
         try {
             return file.getBytes();

@@ -29,10 +29,7 @@ public class DocumentUploadService {
         this.splitter = splitter;
     }
 
-    /**
-     * Chunks and embeds an uploaded file exactly like the benchmark corpus, but tags it
-     * {@code origin=upload} so evaluation can exclude it and the baseline stays reproducible.
-     */
+    // Tagged origin=upload so evaluation can exclude it and the baseline stays reproducible.
     public UploadResponse upload(String filename, byte[] content) {
         if (content == null || content.length == 0) {
             throw new DocumentUploadFailedException("The uploaded file is empty.");
@@ -59,7 +56,7 @@ public class DocumentUploadService {
         return new UploadResponse(documentId, filename, chunks.size(), text.length());
     }
 
-    // Tika sniffs the format from the bytes, so PDF, Word, HTML and plain text all arrive here.
+    // Tika sniffs the format from the bytes, so PDF, Word, HTML and text all arrive here.
     private static String extractText(String filename, byte[] content) {
         try {
             return new TikaDocumentReader(new ByteArrayResource(content)).get().stream()

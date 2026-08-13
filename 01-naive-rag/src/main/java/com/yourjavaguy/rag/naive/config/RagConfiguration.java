@@ -11,13 +11,10 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RagConfiguration {
 
-    /** Shared so the evaluation path retrieves exactly what the answering path retrieves. */
+    // Shared so evaluation retrieves exactly what answering retrieves.
     public static final int TOP_K = 3;
 
-    /**
-     * Fixed-size splitting that ignores document structure — the naive part, and what 02 fixes.
-     * Shared so an uploaded document is chunked exactly like the benchmark corpus.
-     */
+    // Fixed-size splitting that ignores document structure — the naive part, and what 02 fixes.
     @Bean
     TokenTextSplitter tokenTextSplitter() {
         return TokenTextSplitter.builder()

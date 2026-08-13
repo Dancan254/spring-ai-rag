@@ -48,10 +48,12 @@ export AZURE_OPENAI_EMBEDDING_DEPLOYMENT=<your-embedding-deployment>  # optional
 mvn -pl 01-naive-rag spring-boot:run
 ```
 
-If you use [direnv](https://direnv.net), copy `.envrc.example` to `.envrc` and run `direnv allow`. It
-reads `~/.config/ai/azure-openai.env` — put the four values there once and every project sharing that
-file picks them up. Nothing to export per terminal, and no credential in the repo. `.envrc` itself is
-gitignored, so it can never carry a secret into a commit by accident.
+**Use whatever secret handling you like** — plain `export`, a `.env` file, your shell profile, a
+password manager, Vault. The application only reads environment variables, so any of them work.
+
+`.envrc.example` is there if you happen to use [direnv](https://direnv.net): copy it to `.envrc`, run
+`direnv allow`, and it reads `~/.config/ai/azure-openai.env`. That is one option, not a requirement.
+The only rule that matters is that the credential never lands in a file you commit.
 
 Nothing secret lives in `application.yml` — every Azure value is an environment variable, so the repo
 stays safe to push and to screen-share.

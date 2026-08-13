@@ -8,13 +8,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.function.Function;
 
-/**
- * Runs every corpus question through a retrieval function and scores what comes back.
- *
- * <p>The contract is a plain {@link Function} rather than an interface: a pipeline supplies question →
- * retrieved document ids in rank order, and the harness does the rest. That keeps this module free of
- * Spring and Spring AI, so a framework upgrade can never move the numbers.
- */
+// A plain Function, so this module never imports Spring AI and an upgrade cannot move the numbers.
 public final class RagEvaluator {
 
     private RagEvaluator() {
@@ -53,7 +47,6 @@ public final class RagEvaluator {
                 latencyMillis);
     }
 
-    // 1/rank of the first expected document. Rank 1 scores 1.0, rank 3 scores 0.33, absent scores 0.
     private static double reciprocalRank(List<String> expected, List<String> distinct) {
         for (int index = 0; index < distinct.size(); index++) {
             if (expected.contains(distinct.get(index))) {

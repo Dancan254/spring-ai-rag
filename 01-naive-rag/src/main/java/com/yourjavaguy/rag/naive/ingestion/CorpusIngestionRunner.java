@@ -25,7 +25,7 @@ public class CorpusIngestionRunner implements ApplicationRunner {
     public static final String TITLE = "title";
     public static final String SOURCE = "source";
 
-    /** Separates the fixed benchmark corpus from anything uploaded, so evaluation stays comparable. */
+    // Separates the fixed corpus from uploads, so evaluation stays comparable.
     public static final String ORIGIN = "origin";
     public static final String ORIGIN_CORPUS = "corpus";
     public static final String ORIGIN_UPLOAD = "upload";
@@ -64,7 +64,7 @@ public class CorpusIngestionRunner implements ApplicationRunner {
                 corpus.size(), qualifiedTableName, chunks.size());
     }
 
-    // Counts only benchmark rows, so an upload can never make the corpus look already-ingested.
+    // Counts corpus rows only, or one upload would make the corpus look already-ingested.
     private boolean isAlreadyIngested() {
         Integer count = jdbcTemplate.queryForObject(
                 "select count(*) from " + qualifiedTableName + " where metadata->>'" + ORIGIN + "' = ?",

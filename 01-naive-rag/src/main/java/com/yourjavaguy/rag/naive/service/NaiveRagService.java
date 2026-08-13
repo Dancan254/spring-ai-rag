@@ -32,19 +32,12 @@ public class NaiveRagService {
         this.vectorStore = vectorStore;
     }
 
-    /**
-     * Retrieval without generation — deterministic, and it costs one embedding call instead of a
-     * completion. That is what makes it cheap enough to run on every change.
-     */
+    // Retrieval without generation: deterministic, and one embedding call instead of a completion.
     public EvaluationReport evaluate() {
         return RagEvaluator.evaluate(PIPELINE_NAME, this::retrieveDocumentIds);
     }
 
-    // Duplicates are left in on purpose: the harness reports how many slots went to documents the
-    // pipeline had already found, which is exactly what naive chunking wastes.
-    //
-    // The filter is what keeps the baseline reproducible. /ask retrieves from everything, including
-    // uploads; evaluation restricts to the fixed corpus, so uploading a document cannot move the score.
+    // Filtering to the fixed corpus is what stops an upload moving the baseline.
     private List<String> retrieveDocumentIds(String question) {
         List<Document> documents = vectorStore.similaritySearch(SearchRequest.builder()
                 .query(question)
@@ -75,8 +68,7 @@ public class NaiveRagService {
         return new AskResponse(question, answer, toChunks(response));
     }
 
-    // The advisor stashes what it retrieved under a context key. Surfacing it is the whole point of
-    // this example — the answer alone never shows you which document misled the model.
+    // The answer alone never shows which document misled the model, so surface what was retrieved.
     private static List<RetrievedChunk> toChunks(ChatClientResponse response) {
         Object retrieved = response.context().get(QuestionAnswerAdvisor.RETRIEVED_DOCUMENTS);
         if (!(retrieved instanceof List<?> documents)) {
