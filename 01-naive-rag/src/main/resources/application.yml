@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: 01-naive-rag
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/ragdb
+    username: rag
+    password: rag
+
+  # Defaults are 1MB, which rejects most real PDFs on POST /documents.
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  ai:
+    # Azure OpenAI has no starter of its own in Spring AI 2.0 — `spring-ai-starter-model-azure-openai`
+    # stopped at 1.0.0. Azure is a mode of the OpenAI starter, which is why this block says `openai`.
+    openai:
+      # No defaults on purpose — a credential in this file would be committed and screen-shared.
+      # Supplied by .envrc → ~/.config/ai/azure-openai.env, or exported by hand.
+      api-key: ${AZURE_OPENAI_API_KEY}
+      base-url: ${AZURE_OPENAI_ENDPOINT}
+      # What makes the OpenAI starter talk to Azure: deployment-name routing instead of model routing.
+      microsoft-foundry: true
+      chat:
+        deployment-name: ${AZURE_OPENAI_CHAT_DEPLOYMENT:gpt-4.1}
+        model: ${AZURE_OPENAI_CHAT_DEPLOYMENT:gpt-4.1}
+      embedding:
+        deployment-name: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:text-embedding-3-large}
+        model: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:text-embedding-3-large}
+        # text-embedding-3-large returns 3072 by default, but pgvector's HNSW index refuses
+        # anything over 2000. The v3 models can emit shortened embeddings, so ask for 1536.
+        dimensions: 1536
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        table-name: vector_store_azure
+        # Must equal the embedding width above, or inserts fail.
+        dimensions: 1536
+        index-type: hnsw
+        distance-type: cosine_distance
+
+server:
+  port: 8081
+
+management:
+  tracing:
+    sampling:
+      # Defaults to 0.1 — 90% of traces would silently vanish. Set it explicitly.
+      probability: 1.0
+  # Two prefixes because there are two export paths: metrics go through Micrometer's
+  # registry, traces and logs through the OTel SDK. Uncomment once a collector is running.
+  # Note: OtlpMeterRegistry publishes to localhost:4318 by default even while this stays commented.
+  # otlp:
+  #   metrics:
+  #     export:
+  #       url: http://localhost:4318/v1/metrics
+  # opentelemetry:
+  #   tracing:
+  #     export:
+  #       otlp:
+  #         endpoint: http://localhost:4318/v1/traces

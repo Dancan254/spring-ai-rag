@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: 05-conversational-rag
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/ragdb
+    username: rag
+    password: rag
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+      embedding:
+        options:
+          model: text-embedding-3-small
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1536
+        index-type: hnsw
+        distance-type: cosine_distance
+
+server:
+  port: 8085
+
+management:
+  tracing:
+    sampling:
+      # Defaults to 0.1 — 90% of traces would silently vanish. Set it explicitly.
+      probability: 1.0
+  # Two prefixes because there are two export paths: metrics go through Micrometer's
+  # registry, traces and logs through the OTel SDK. Uncomment once a collector is running.
+  # otlp:
+  #   metrics:
+  #     export:
+  #       url: http://localhost:4318/v1/metrics
+  # opentelemetry:
+  #   tracing:
+  #     export:
+  #       otlp:
+  #         endpoint: http://localhost:4318/v1/traces

@@ -1,0 +1,272 @@
+[
+  {
+    "id": "q-oauth2-login",
+    "question": "How do I configure OAuth2 login in Spring Security?",
+    "expectedDocumentIds": ["oauth2-login-setup"]
+  },
+  {
+    "id": "q-oauth2-client-registration",
+    "question": "Where do I put the client id and client secret for a GitHub login?",
+    "expectedDocumentIds": ["oauth2-login-setup"]
+  },
+  {
+    "id": "q-oauth2-redirect-uri",
+    "question": "What redirect URI do I need to whitelist with the provider?",
+    "expectedDocumentIds": ["oauth2-login-setup"]
+  },
+  {
+    "id": "q-oauth2-principal",
+    "question": "How do I read the logged in user's name after an OAuth2 login?",
+    "expectedDocumentIds": ["oauth2-login-setup"]
+  },
+  {
+    "id": "q-keycloak-provider",
+    "question": "How do I set up login with Keycloak?",
+    "expectedDocumentIds": ["oauth2-custom-provider"]
+  },
+  {
+    "id": "q-provider-no-discovery",
+    "question": "My provider has no discovery document, which URLs do I have to configure?",
+    "expectedDocumentIds": ["oauth2-custom-provider"]
+  },
+  {
+    "id": "q-username-attribute",
+    "question": "Why is the principal name null after logging in?",
+    "expectedDocumentIds": ["oauth2-custom-provider"]
+  },
+  {
+    "id": "q-machine-to-machine",
+    "question": "How do I call another service with OAuth2 when there is no user involved?",
+    "expectedDocumentIds": ["oauth2-client-credentials"]
+  },
+  {
+    "id": "q-client-credentials-refresh",
+    "question": "Does the client credentials grant give me a refresh token?",
+    "expectedDocumentIds": ["oauth2-client-credentials"]
+  },
+  {
+    "id": "q-oidc-logout",
+    "question": "After logout the user is signed straight back in, how do I fix it?",
+    "expectedDocumentIds": ["oidc-logout"]
+  },
+  {
+    "id": "q-end-session-endpoint",
+    "question": "How do I log the user out of the identity provider as well?",
+    "expectedDocumentIds": ["oidc-logout"]
+  },
+  {
+    "id": "q-jwt-audience",
+    "question": "Does Spring Security validate the audience claim on a JWT?",
+    "expectedDocumentIds": ["jwt-resource-server"]
+  },
+  {
+    "id": "q-jwt-issuer-uri",
+    "question": "How do I point my API at the authorization server to validate tokens?",
+    "expectedDocumentIds": ["jwt-resource-server"]
+  },
+  {
+    "id": "q-jwt-roles-claim",
+    "question": "My roles are in a custom claim, how do I turn them into authorities?",
+    "expectedDocumentIds": ["jwt-resource-server"]
+  },
+  {
+    "id": "q-opaque-token",
+    "question": "My authorization server issues reference tokens instead of JWTs, what do I configure?",
+    "expectedDocumentIds": ["opaque-token-resource-server"]
+  },
+  {
+    "id": "q-token-revocation",
+    "question": "How do I make a revoked access token stop working immediately?",
+    "expectedDocumentIds": ["opaque-token-resource-server"]
+  },
+  {
+    "id": "q-jwt-vs-opaque",
+    "question": "Should I use JWTs or opaque tokens for my API?",
+    "expectedDocumentIds": ["jwt-resource-server", "opaque-token-resource-server"]
+  },
+  {
+    "id": "q-403-after-login",
+    "question": "Why do I get a 403 after successfully logging in?",
+    "expectedDocumentIds": ["authentication-overview"]
+  },
+  {
+    "id": "q-security-context",
+    "question": "How do I get the currently authenticated user anywhere in my code?",
+    "expectedDocumentIds": ["authentication-overview"]
+  },
+  {
+    "id": "q-authentication-provider",
+    "question": "What is the difference between AuthenticationManager and AuthenticationProvider?",
+    "expectedDocumentIds": ["authentication-overview"]
+  },
+  {
+    "id": "q-form-login-fields",
+    "question": "What field names must my login form submit?",
+    "expectedDocumentIds": ["form-login-setup"]
+  },
+  {
+    "id": "q-custom-login-page",
+    "question": "How do I replace the default login page with my own?",
+    "expectedDocumentIds": ["form-login-setup"]
+  },
+  {
+    "id": "q-login-processing-url",
+    "question": "Do I need to write a controller for the login POST?",
+    "expectedDocumentIds": ["form-login-setup"]
+  },
+  {
+    "id": "q-basic-auth",
+    "question": "How do I secure an internal endpoint with a username and password header?",
+    "expectedDocumentIds": ["http-basic-auth"]
+  },
+  {
+    "id": "q-basic-auth-popup",
+    "question": "How do I stop the browser showing its native credentials dialog?",
+    "expectedDocumentIds": ["http-basic-auth"]
+  },
+  {
+    "id": "q-remember-me",
+    "question": "How do I keep users logged in after they close the browser?",
+    "expectedDocumentIds": ["remember-me"]
+  },
+  {
+    "id": "q-remember-me-theft",
+    "question": "How can I detect a stolen remember-me cookie?",
+    "expectedDocumentIds": ["remember-me"]
+  },
+  {
+    "id": "q-load-users-from-db",
+    "question": "How do I authenticate against my own users table?",
+    "expectedDocumentIds": ["userdetailsservice-custom"]
+  },
+  {
+    "id": "q-lazy-roles",
+    "question": "I get LazyInitializationException when loading roles during login, why?",
+    "expectedDocumentIds": ["userdetailsservice-custom"]
+  },
+  {
+    "id": "q-password-hashing",
+    "question": "Which algorithm should I use to hash passwords?",
+    "expectedDocumentIds": ["password-encoding"]
+  },
+  {
+    "id": "q-no-password-encoder-mapped",
+    "question": "What does 'There is no PasswordEncoder mapped for the id null' mean?",
+    "expectedDocumentIds": ["password-encoding"]
+  },
+  {
+    "id": "q-migrate-password-algorithm",
+    "question": "How do I move from bcrypt to argon2 without resetting every password?",
+    "expectedDocumentIds": ["password-encoding"]
+  },
+  {
+    "id": "q-preauthorize-self-call",
+    "question": "Why is my @PreAuthorize annotation being ignored?",
+    "expectedDocumentIds": ["method-security"]
+  },
+  {
+    "id": "q-secure-service-method",
+    "question": "How do I restrict a service method so a user can only read their own record?",
+    "expectedDocumentIds": ["method-security"]
+  },
+  {
+    "id": "q-enable-method-security",
+    "question": "How do I turn on annotation based method authorization?",
+    "expectedDocumentIds": ["method-security"]
+  },
+  {
+    "id": "q-anyrequest-order",
+    "question": "Why are my authorization rules after anyRequest ignored?",
+    "expectedDocumentIds": ["request-authorization-matchers"]
+  },
+  {
+    "id": "q-antmatchers-removed",
+    "question": "antMatchers does not compile any more, what replaced it?",
+    "expectedDocumentIds": ["request-authorization-matchers"]
+  },
+  {
+    "id": "q-hasrole-prefix",
+    "question": "Why does hasRole('ROLE_ADMIN') deny everyone?",
+    "expectedDocumentIds": ["authorities-and-roles"]
+  },
+  {
+    "id": "q-scope-authority",
+    "question": "How do I check for an OAuth2 scope in an authorization rule?",
+    "expectedDocumentIds": ["authorities-and-roles"]
+  },
+  {
+    "id": "q-two-chains",
+    "question": "How do I use JWT for /api and a login form for everything else?",
+    "expectedDocumentIds": ["multiple-filter-chains"]
+  },
+  {
+    "id": "q-chain-ignored",
+    "question": "Why is my second SecurityFilterChain never used?",
+    "expectedDocumentIds": ["multiple-filter-chains"]
+  },
+  {
+    "id": "q-stateless-api",
+    "question": "How do I stop Spring Security creating a session for my token API?",
+    "expectedDocumentIds": ["session-management"]
+  },
+  {
+    "id": "q-concurrent-sessions",
+    "question": "How do I limit a user to one active session?",
+    "expectedDocumentIds": ["session-management"]
+  },
+  {
+    "id": "q-session-timeout",
+    "question": "Where do I configure how long a session lasts?",
+    "expectedDocumentIds": ["session-management"]
+  },
+  {
+    "id": "q-csrf-403",
+    "question": "My form submit returns 403 but the credentials are correct, why?",
+    "expectedDocumentIds": ["csrf-protection"]
+  },
+  {
+    "id": "q-disable-csrf",
+    "question": "Is it safe to disable CSRF for my REST API?",
+    "expectedDocumentIds": ["csrf-protection"]
+  },
+  {
+    "id": "q-csrf-spa",
+    "question": "How does a JavaScript front end send the CSRF token?",
+    "expectedDocumentIds": ["csrf-protection"]
+  },
+  {
+    "id": "q-cors-setup",
+    "question": "How do I allow my front end on another domain to call this API?",
+    "expectedDocumentIds": ["cors-configuration"]
+  },
+  {
+    "id": "q-preflight-401",
+    "question": "Why does the browser report a CORS error when the preflight returns 401?",
+    "expectedDocumentIds": ["cors-configuration"]
+  },
+  {
+    "id": "q-h2-console-frame",
+    "question": "The H2 console renders blank because of frame options, how do I allow it?",
+    "expectedDocumentIds": ["security-headers"]
+  },
+  {
+    "id": "q-content-security-policy",
+    "question": "How do I add a Content Security Policy header?",
+    "expectedDocumentIds": ["security-headers"]
+  },
+  {
+    "id": "q-test-secured-endpoint",
+    "question": "How do I write a test for an endpoint that requires an admin role?",
+    "expectedDocumentIds": ["testing-spring-security"]
+  },
+  {
+    "id": "q-test-csrf-403",
+    "question": "My MockMvc POST returns 403 in tests, what am I missing?",
+    "expectedDocumentIds": ["testing-spring-security", "csrf-protection"]
+  },
+  {
+    "id": "q-role-prefix-everywhere",
+    "question": "Do I store roles with the ROLE_ prefix or add it when loading the user?",
+    "expectedDocumentIds": ["authorities-and-roles", "userdetailsservice-custom"]
+  }
+]

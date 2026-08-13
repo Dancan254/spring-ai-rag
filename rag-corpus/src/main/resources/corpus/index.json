@@ -1,0 +1,146 @@
+[
+  {
+    "id": "oauth2-login-setup",
+    "title": "Configuring OAuth2 Login in Spring Security",
+    "source": "spring-security",
+    "file": "oauth2-login-setup.md"
+  },
+  {
+    "id": "oauth2-login-deprecated-adapter",
+    "title": "Setting Up OAuth2 Login with WebSecurityConfigurerAdapter",
+    "source": "spring-security-5.x",
+    "file": "oauth2-login-deprecated-adapter.md"
+  },
+  {
+    "id": "oauth2-custom-provider",
+    "title": "Registering a Provider Spring Security Doesn't Know",
+    "source": "spring-security",
+    "file": "oauth2-custom-provider.md"
+  },
+  {
+    "id": "oauth2-client-credentials",
+    "title": "The Client Credentials Grant",
+    "source": "spring-security",
+    "file": "oauth2-client-credentials.md"
+  },
+  {
+    "id": "oidc-logout",
+    "title": "Logout with OpenID Connect",
+    "source": "spring-security",
+    "file": "oidc-logout.md"
+  },
+  {
+    "id": "jwt-resource-server",
+    "title": "Validating JWTs as an OAuth2 Resource Server",
+    "source": "spring-security",
+    "file": "jwt-resource-server.md"
+  },
+  {
+    "id": "opaque-token-resource-server",
+    "title": "Validating Opaque Tokens as a Resource Server",
+    "source": "spring-security",
+    "file": "opaque-token-resource-server.md"
+  },
+  {
+    "id": "authentication-overview",
+    "title": "Authentication in Spring Security: An Overview",
+    "source": "spring-security",
+    "file": "authentication-overview.md"
+  },
+  {
+    "id": "form-login-setup",
+    "title": "Configuring Form Login in Spring Security",
+    "source": "spring-security",
+    "file": "form-login-setup.md"
+  },
+  {
+    "id": "form-login-deprecated-adapter",
+    "title": "Configuring Form Login with WebSecurityConfigurerAdapter",
+    "source": "spring-security-5.x",
+    "file": "form-login-deprecated-adapter.md"
+  },
+  {
+    "id": "http-basic-auth",
+    "title": "HTTP Basic Authentication",
+    "source": "spring-security",
+    "file": "http-basic-auth.md"
+  },
+  {
+    "id": "remember-me",
+    "title": "Remember-Me Authentication",
+    "source": "spring-security",
+    "file": "remember-me.md"
+  },
+  {
+    "id": "userdetailsservice-custom",
+    "title": "Loading Users from Your Own Database",
+    "source": "spring-security",
+    "file": "userdetailsservice-custom.md"
+  },
+  {
+    "id": "password-encoding",
+    "title": "Password Storage and Encoding",
+    "source": "spring-security",
+    "file": "password-encoding.md"
+  },
+  {
+    "id": "method-security",
+    "title": "Method Security in Spring Security",
+    "source": "spring-security",
+    "file": "method-security.md"
+  },
+  {
+    "id": "method-security-deprecated",
+    "title": "Enabling Method Security with @EnableGlobalMethodSecurity",
+    "source": "spring-security-5.x",
+    "file": "method-security-deprecated.md"
+  },
+  {
+    "id": "request-authorization-matchers",
+    "title": "Matching Requests for Authorization Rules",
+    "source": "spring-security",
+    "file": "request-authorization-matchers.md"
+  },
+  {
+    "id": "authorities-and-roles",
+    "title": "Authorities, Roles, and the ROLE_ Prefix",
+    "source": "spring-security",
+    "file": "authorities-and-roles.md"
+  },
+  {
+    "id": "multiple-filter-chains",
+    "title": "Multiple Security Filter Chains",
+    "source": "spring-security",
+    "file": "multiple-filter-chains.md"
+  },
+  {
+    "id": "session-management",
+    "title": "Session Management",
+    "source": "spring-security",
+    "file": "session-management.md"
+  },
+  {
+    "id": "csrf-protection",
+    "title": "CSRF Protection",
+    "source": "spring-security",
+    "file": "csrf-protection.md"
+  },
+  {
+    "id": "cors-configuration",
+    "title": "Configuring CORS",
+    "source": "spring-security",
+    "file": "cors-configuration.md"
+  },
+  {
+    "id": "security-headers",
+    "title": "Security Response Headers",
+    "source": "spring-security",
+    "file": "security-headers.md"
+  },
+  {
+    "id": "testing-spring-security",
+    "title": "Testing Secured Endpoints",
+    "source": "spring-security",
+    "file": "testing-spring-security.md"
+  }
+]

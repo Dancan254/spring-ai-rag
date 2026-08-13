@@ -1,0 +1,12 @@
+# Copy to .envrc and run `direnv allow`.
+#
+# Credentials live in ~/.config/ai/azure-openai.env (chmod 600), never in this repo:
+#
+#   AZURE_OPENAI_API_KEY=...
+#   AZURE_OPENAI_ENDPOINT=https://<your-resource>.cognitiveservices.azure.com/
+#   AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1
+#   AZURE_OPENAI_EMBEDDING_DEPLOYMENT=text-embedding-3-large
+#
+# Rotate them there once and every project sourcing that file picks it up.
+# Requires direnv: https://direnv.net
+dotenv_if_exists ~/.config/ai/azure-openai.env
