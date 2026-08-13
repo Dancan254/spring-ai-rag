@@ -29,7 +29,40 @@ EvaluationReport report = RagEvaluator.evaluate("01-naive-rag", question -> List
 - [x] `EvaluationReport` / `QuestionResult` — per-question results plus the aggregates
 - [x] Metrics: **hit@k**, **MRR**, **recall@k**, **p50/p95 latency**
 - [x] `ReportPrinter` — console table plus the full list of misses
-- [ ] An LLM judge for answer quality — the seam is here, deliberately unbuilt
+- [ ] Answer quality — see below, Spring AI already ships the judge
+
+## This is not Spring AI's `Evaluator`, and it does not replace it
+
+Spring AI 2.0 ships `org.springframework.ai.evaluation.Evaluator` with two implementations in
+`org.springframework.ai.chat.evaluation`:
+
+- `RelevancyEvaluator` — is the answer relevant to the question, given the retrieved context?
+- `FactCheckingEvaluator` — is the answer actually supported by that context?
+
+Both are built from a `ChatClient.Builder`, because both are LLM-as-judge. They grade the **generated
+answer**:
+
+```java
+var evaluator = RelevancyEvaluator.builder().chatClientBuilder(builder).build();
+var response = evaluator.evaluate(new EvaluationRequest(question, retrievedDocuments, answer));
+response.isPass();
+response.getScore();
+```
+
+They know nothing about expected document ids, and produce no hit@k, MRR, recall or latency.
+
+| | measures | deterministic | cost per question |
+|---|---|---|---|
+| `rag-eval` | retrieval | yes | one embedding call |
+| Spring AI `Evaluator` | generation | no | one LLM call |
+
+Different questions, and you want both: retrieval can be perfect while the model still hallucinates,
+and an answer can be right while retrieval got lucky. Retrieval metrics are cheap enough to run on
+every commit; judge metrics are billed and non-deterministic, so they belong on a nightly or
+pre-release run.
+
+`FactCheckingEvaluator.forBespokeMinicheck(...)` is worth knowing about — it targets a small dedicated
+fact-checking model rather than a general LLM, which makes the judge considerably cheaper to run often.
 
 ## Chunks are not documents
 

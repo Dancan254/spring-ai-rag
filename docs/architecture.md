@@ -26,8 +26,12 @@ every example reports the same metrics on the same questions, which means the ha
 exist before the first example, not after the last.
 
 Retrieval metrics only, for now: they're deterministic, free, and fast. Answer-quality metrics
-(groundedness, relevance) need an LLM judge — non-deterministic and billed per run. Leave the
-seam, don't build it until there's a reason.
+(groundedness, relevance) need an LLM judge — non-deterministic and billed per run.
+
+Spring AI already ships that judge: `RelevancyEvaluator` and `FactCheckingEvaluator`, both
+implementing `org.springframework.ai.evaluation.Evaluator`. They grade a generated answer against the
+retrieved context and know nothing about expected document ids, so they complement `rag-eval` rather
+than replacing it. Retrieval metrics per commit, judge metrics per release.
 
 ## Metrics
 
