@@ -1,8 +1,8 @@
-package com.yourjavaguy.rag.eval;
+package com.yourjavaguy.rag.retrieval.metrics;
 
 import java.util.List;
 
-public record EvaluationReport(
+public record RetrievalReport(
         String pipelineName,
         int questionCount,
         double hitRate,

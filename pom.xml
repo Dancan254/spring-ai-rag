@@ -35,7 +35,7 @@
 
   <modules>
     <module>rag-corpus</module>
-    <module>rag-eval</module>
+    <module>rag-retrieval-metrics</module>
     <module>01-naive-rag</module>
     <module>02-ingestion-and-chunking</module>
     <module>03-retrieval-tuning</module>
@@ -60,7 +60,7 @@
       </dependency>
       <dependency>
         <groupId>com.yourjavaguy</groupId>
-        <artifactId>rag-eval</artifactId>
+        <artifactId>rag-retrieval-metrics</artifactId>
         <version>${project.version}</version>
       </dependency>
     </dependencies>

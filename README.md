@@ -34,7 +34,7 @@ Spring AI 2.0.0 is built against Boot 4.1.0, so those two move together.
 | Module | What it covers | Status |
 |---|---|---|
 | `rag-corpus` | The shared knowledge base and evaluation questions | built — 24 docs, 54 questions |
-| `rag-eval` | The measurement harness — hit@k, MRR, recall, latency | built |
+| `rag-retrieval-metrics` | The measurement harness — hit@k, MRR, recall, latency | built |
 | `01-naive-rag` | The baseline pipeline, and why it fails | built — **the baseline below** |
 | `02-ingestion-and-chunking` | Splitter comparison on the same corpus | not built |
 | `03-retrieval-tuning` | Metadata filtering, hybrid search, reranking | not built |
@@ -60,10 +60,10 @@ one use the same words.
 
 Both are chunking and ranking problems, which is precisely what 02 and 03 are for.
 
-**Before quoting a delta, read the noise floor section in `rag-eval/README.md`.** Against a fixed index
-the harness is exactly reproducible, but re-ingesting moves MRR by a few thousandths — pgvector's HNSW
-index is approximate and this corpus is deliberately full of near-ties. Ingest once, compare every
-module against that index, and treat MRR changes under ±0.01 as noise.
+**Before quoting a delta, read the noise floor section in `rag-retrieval-metrics/README.md`.** Against
+a fixed index the harness is exactly reproducible, but re-ingesting moves MRR by a few thousandths —
+pgvector's HNSW index is approximate and this corpus is deliberately full of near-ties. Ingest once,
+compare every module against that index, and treat MRR changes under ±0.01 as noise.
 
 ## Running
 
@@ -101,8 +101,8 @@ abandoned:
 
 **No `common/` module.** Duplication between examples is deliberate — each one should be
 readable on its own, and the right abstraction isn't obvious until five of them exist.
-`rag-corpus` and `rag-eval` are shared *data* and *measurement*, not shared framework code, and
-neither one imports Spring AI.
+`rag-corpus` and `rag-retrieval-metrics` are shared *data* and *measurement*, not shared framework
+code, and neither one imports Spring AI.
 
 **No tests.** This is a lab, not a product.
 

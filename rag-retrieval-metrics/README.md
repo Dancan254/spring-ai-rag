@@ -1,4 +1,7 @@
-# rag-eval
+# rag-retrieval-metrics
+
+Retrieval metrics, not answer evaluation. Spring AI's `Evaluator` does the latter; see below for why
+these are different jobs.
 
 The measurement harness. This is the module that makes the repo a lab instead of a tutorial
 series — every example reports through it, so each one produces a number you can compare to
@@ -19,14 +22,14 @@ Keep it a plain `java.util.function.Function` rather than a new interface. An ex
 function from question to retrieved document ids in rank order; the harness does the rest.
 
 ```java
-EvaluationReport report = RagEvaluator.evaluate("01-naive-rag", question -> List.of("doc-id", ...));
+RetrievalReport report = RetrievalMetrics.measure("01-naive-rag", question -> List.of("doc-id", ...));
 ```
 
 ## Built
 
-- [x] `RagEvaluator.evaluate(String pipelineName, Function<String, List<String>> retrieve)`
+- [x] `RetrievalMetrics.measure(String pipelineName, Function<String, List<String>> retrieve)`
       — runs every question in the corpus, times each call
-- [x] `EvaluationReport` / `QuestionResult` — per-question results plus the aggregates
+- [x] `RetrievalReport` / `QuestionResult` — per-question results plus the aggregates
 - [x] Metrics: **hit@k**, **MRR**, **recall@k**, **p50/p95 latency**
 - [x] `ReportPrinter` — console table plus the full list of misses
 - [ ] Answer quality — see below, Spring AI already ships the judge
@@ -53,7 +56,7 @@ They know nothing about expected document ids, and produce no hit@k, MRR, recall
 
 | | measures | deterministic | cost per question |
 |---|---|---|---|
-| `rag-eval` | retrieval | yes | one embedding call |
+| `rag-retrieval-metrics` | retrieval | yes | one embedding call |
 | Spring AI `Evaluator` | generation | no | one LLM call |
 
 Different questions, and you want both: retrieval can be perfect while the model still hallucinates,

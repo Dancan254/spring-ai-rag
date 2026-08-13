@@ -1,7 +1,7 @@
 package com.yourjavaguy.rag.naive.controller;
 
-import com.yourjavaguy.rag.eval.EvaluationReport;
-import com.yourjavaguy.rag.eval.ReportPrinter;
+import com.yourjavaguy.rag.retrieval.metrics.RetrievalReport;
+import com.yourjavaguy.rag.retrieval.metrics.ReportPrinter;
 import com.yourjavaguy.rag.naive.service.NaiveRagService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,8 +22,8 @@ public class EvaluateController {
     }
 
     @PostMapping("/evaluate")
-    ResponseEntity<EvaluationReport> evaluate() {
-        EvaluationReport report = naiveRagService.evaluate();
+    ResponseEntity<RetrievalReport> evaluate() {
+        RetrievalReport report = naiveRagService.evaluate();
         log.info("Evaluation complete:\n{}", ReportPrinter.render(report));
         return ResponseEntity.status(HttpStatus.OK).body(report);
     }

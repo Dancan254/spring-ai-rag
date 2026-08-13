@@ -1,4 +1,4 @@
-package com.yourjavaguy.rag.eval;
+package com.yourjavaguy.rag.retrieval.metrics;
 
 import java.util.List;
 
@@ -9,11 +9,11 @@ public final class ReportPrinter {
     private ReportPrinter() {
     }
 
-    public static void print(EvaluationReport report) {
+    public static void print(RetrievalReport report) {
         System.out.println(render(report));
     }
 
-    public static String render(EvaluationReport report) {
+    public static String render(RetrievalReport report) {
         StringBuilder out = new StringBuilder();
 
         out.append('\n').append(RULE).append('\n');

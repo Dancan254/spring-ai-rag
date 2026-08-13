@@ -49,7 +49,7 @@
     </dependency>
     <dependency>
       <groupId>com.yourjavaguy</groupId>
-      <artifactId>rag-eval</artifactId>
+      <artifactId>rag-retrieval-metrics</artifactId>
     </dependency>
   </dependencies>
 

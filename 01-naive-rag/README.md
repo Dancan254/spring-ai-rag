@@ -229,8 +229,8 @@ method-security              0.5734
 Two thousandths of a point between a current API and a removed one. Show that slide before you show
 any code.
 
-Note also that MRR has a noise floor across re-ingests — see `rag-eval/README.md`. Compare modules
-against one index, and ignore MRR deltas under ±0.01.
+Note also that MRR has a noise floor across re-ingests — see `rag-retrieval-metrics/README.md`.
+Compare modules against one index, and ignore MRR deltas under ±0.01.
 
 The five misses are printed in full by the console report — `q-403-after-login` and `q-two-chains` are
 the instructive ones, where the question's vocabulary points at the wrong document entirely.
@@ -242,7 +242,7 @@ the instructive ones, where the question's vocabulary points at the wrong docume
 - [x] `service/` — retrieval + generation via `QuestionAnswerAdvisor`, and the retrieved documents
       pulled back out of the advisor's `RETRIEVED_DOCUMENTS` context key
 - [x] `controller/` — `POST /ask`
-- [x] `controller/` — `POST /evaluate`, reporting through `rag-eval`
+- [x] `controller/` — `POST /evaluate`, reporting through `rag-retrieval-metrics`
 - [x] `controller/` — `POST /documents`, Tika upload tagged `origin=upload`
 - [x] `config/RequiredEnvironment` — fail fast, by name, on missing credentials
 

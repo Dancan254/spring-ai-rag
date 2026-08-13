@@ -1,4 +1,4 @@
-package com.yourjavaguy.rag.eval;
+package com.yourjavaguy.rag.retrieval.metrics;
 
 import java.util.List;
 

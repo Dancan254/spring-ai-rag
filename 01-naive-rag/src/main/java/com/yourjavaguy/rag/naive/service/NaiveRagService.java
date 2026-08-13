@@ -1,7 +1,7 @@
 package com.yourjavaguy.rag.naive.service;
 
-import com.yourjavaguy.rag.eval.EvaluationReport;
-import com.yourjavaguy.rag.eval.RagEvaluator;
+import com.yourjavaguy.rag.retrieval.metrics.RetrievalReport;
+import com.yourjavaguy.rag.retrieval.metrics.RetrievalMetrics;
 import com.yourjavaguy.rag.naive.config.RagConfiguration;
 import com.yourjavaguy.rag.naive.dto.AskResponse;
 import com.yourjavaguy.rag.naive.dto.RetrievedChunk;
@@ -33,8 +33,8 @@ public class NaiveRagService {
     }
 
     // Retrieval without generation: deterministic, and one embedding call instead of a completion.
-    public EvaluationReport evaluate() {
-        return RagEvaluator.evaluate(PIPELINE_NAME, this::retrieveDocumentIds);
+    public RetrievalReport evaluate() {
+        return RetrievalMetrics.measure(PIPELINE_NAME, this::retrieveDocumentIds);
     }
 
     // Filtering to the fixed corpus is what stops an upload moving the baseline.

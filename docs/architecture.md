@@ -6,16 +6,16 @@ this file exists so the two don't compete for source of truth.
 ## Module graph
 
 ```
-rag-corpus  ──► rag-eval
+rag-corpus  ──► rag-retrieval-metrics
      │             │
      └──────┬──────┘
             ▼
    01 · 02 · 03 · 04 · 05
 ```
 
-`rag-corpus` and `rag-eval` are plain Java. Neither imports Spring or Spring AI, so a Spring AI
-version bump can never break the corpus or the metrics — which matters, because the metrics are
-the only thing making cross-example comparison meaningful.
+`rag-corpus` and `rag-retrieval-metrics` are plain Java. Neither imports Spring or Spring AI, so a
+Spring AI version bump can never break the corpus or the metrics — which matters, because the metrics
+are the only thing making cross-example comparison meaningful.
 
 The examples do **not** depend on each other. Each is a standalone Boot app.
 
@@ -30,8 +30,10 @@ Retrieval metrics only, for now: they're deterministic, free, and fast. Answer-q
 
 Spring AI already ships that judge: `RelevancyEvaluator` and `FactCheckingEvaluator`, both
 implementing `org.springframework.ai.evaluation.Evaluator`. They grade a generated answer against the
-retrieved context and know nothing about expected document ids, so they complement `rag-eval` rather
+retrieved context and know nothing about expected document ids, so they complement this module rather
 than replacing it. Retrieval metrics per commit, judge metrics per release.
+
+That naming distinction is the reason this module is not called `rag-eval`.
 
 ## Metrics
 

@@ -1,4 +1,4 @@
-package com.yourjavaguy.rag.eval;
+package com.yourjavaguy.rag.retrieval.metrics;
 
 import com.yourjavaguy.rag.corpus.Corpus;
 import com.yourjavaguy.rag.corpus.EvalQuestion;
@@ -9,12 +9,12 @@ import java.util.List;
 import java.util.function.Function;
 
 // A plain Function, so this module never imports Spring AI and an upgrade cannot move the numbers.
-public final class RagEvaluator {
+public final class RetrievalMetrics {
 
-    private RagEvaluator() {
+    private RetrievalMetrics() {
     }
 
-    public static EvaluationReport evaluate(String pipelineName, Function<String, List<String>> retrieve) {
+    public static RetrievalReport measure(String pipelineName, Function<String, List<String>> retrieve) {
         List<QuestionResult> results = new ArrayList<>();
 
         for (EvalQuestion question : Corpus.questions()) {
@@ -56,10 +56,10 @@ public final class RagEvaluator {
         return 0.0;
     }
 
-    private static EvaluationReport aggregate(String pipelineName, List<QuestionResult> results) {
+    private static RetrievalReport aggregate(String pipelineName, List<QuestionResult> results) {
         List<Long> latencies = results.stream().map(QuestionResult::latencyMillis).sorted().toList();
 
-        return new EvaluationReport(
+        return new RetrievalReport(
                 pipelineName,
                 results.size(),
                 mean(results.stream().mapToDouble(result -> result.isHit() ? 1.0 : 0.0).toArray()),
