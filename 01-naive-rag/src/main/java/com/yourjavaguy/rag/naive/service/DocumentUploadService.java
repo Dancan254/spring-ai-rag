@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 
 @Service
 public class DocumentUploadService {
@@ -40,7 +41,8 @@ public class DocumentUploadService {
 
         if (text.isBlank()) {
             throw new DocumentUploadFailedException(
-                    "No text could be extracted from " + filename + ". Scanned images need OCR, which this lab has no reader for turuus.");
+                    "No text could be extracted from " + filename
+                            + ". Scanned images need OCR, which this lab has no reader for.");
         }
 
         List<Document> chunks = splitter.apply(List.of(new Document(text, Map.of(
@@ -61,7 +63,7 @@ public class DocumentUploadService {
         try {
             return new TikaDocumentReader(new ByteArrayResource(content)).get().stream()
                     .map(Document::getText)
-                    .filter(java.util.Objects::nonNull)
+                    .filter(Objects::nonNull)
                     .reduce((first, second) -> first + "\n\n" + second)
                     .orElse("");
         }
