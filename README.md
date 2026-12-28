@@ -1,35 +1,23 @@
-# Spring AI RAG
+[![Spring AI RAG. Better answers, proved with numbers. A measured lab.](docs/images/banner.png)](lessons/README.md)
 
-A hands-on lab on Retrieval-Augmented Generation with Spring AI — from naive RAG to production
-RAG, **measured at every step**.
+<div align="center">
 
-Every example runs against the same corpus and the same questions, and reports through the same
-evaluation harness. So this is not a collection of tutorials that each claim to be better than
-the last; each one produces a number, and you can see it move.
+**Learn RAG with Spring AI, and measure every improvement.**<br>
+Same documents, same 54 questions, same scoring for every version, so you can see what really helps.
 
-```
-Question
-   │
-   ├─ 01  embed → top-K → LLM                                    ← the baseline
-   ├─ 02  + chunking that respects document structure            ← hit@k moves
-   ├─ 03  + metadata filters, hybrid search, reranking           ← MRR moves
-   ├─ 04  the same thing, assembled from Spring AI components    ← numbers should match 03
-   └─ 05  + memory and history-aware query rewriting             ← multi-turn retrieval
-```
+### [Start the lessons →](lessons/README.md)
 
-## Stack
+[The path](#the-path) · [The score to beat](#the-baseline) · [Run it](#running) · [Design notes](#design-notes)
 
-| | |
-|---|---|
-| Java | 25 |
-| Spring Boot | 4.1.0 |
-| Spring AI | 2.0.0 |
-| Vector store | pgvector (Postgres 17) |
-| Models | Azure OpenAI — `gpt-4.1`, `text-embedding-3-large` (shortened to 1536) |
+</div>
 
-Spring AI 2.0.0 is built against Boot 4.1.0, so those two move together.
+**RAG** (retrieval-augmented generation) means finding the right documents first, then letting the model answer from them. If the wrong documents come back, the answer is wrong too. That's the part this lab measures.
 
-## Modules
+## The path
+
+![Five modules: naive RAG, which is built, then ingestion and chunking, retrieval tuning, modular RAG and conversational RAG, which are planned.](docs/images/roadmap.png)
+
+**The first module is built and measured. The other four are planned.** There are also [14 lessons](lessons/README.md) that take you from "what is RAG?" to reading the results.
 
 | Module | What it covers | Status |
 |---|---|---|
@@ -106,7 +94,23 @@ code, and neither one imports Spring AI.
 
 **No tests.** This is a lab, not a product.
 
+## Built with
+
+| | |
+|---|---|
+| Java | 25 |
+| Spring Boot | 4.1.0 |
+| Spring AI | 2.0.0 |
+| Vector store | pgvector (Postgres 17) |
+| Models | Azure OpenAI — `gpt-4.1`, `text-embedding-3-large` (shortened to 1536) |
+
+Spring AI 2.0.0 is built against Boot 4.1.0, so those two move together.
+
 ## License
 
 [MIT](LICENSE). The Spring Security documents under `rag-corpus` are original text written for this
 lab, not copied from the Spring documentation, so they carry the same licence as the code.
+
+## Who made this
+
+**Ian Dancan** ([@your_javaguy](https://www.youtube.com/@your_javaguy)), a backend engineer in Nairobi who teaches Java and Spring Boot.
